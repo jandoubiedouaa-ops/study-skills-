@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Study Skills — JANDOUBIE Douaa | L1-TI3 ISET Radès</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Google Fonts : Playfair Display + Plus Jakarta Sans pour un rendu chic et moderne -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        berry: {
+                            950: '#3b0722',
+                            900: '#4a0e2e',
+                            800: '#701a45',
+                        },
+                        pretty: {
+                            50: '#fff0f6',
+                            100: '#ffe3ec',
+                            200: '#ffc2d6',
+                            300: '#ff94b8',
+                            400: '#ff5c93',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Fond dégradé rose poudré lumineux avec halos pastel */
+        body {
+            background-color: #fff0f6;
+            background-image: 
+                radial-gradient(at 10% 10%, rgba(255, 182, 213, 0.45) 0px, transparent 50%),
+                radial-gradient(at 90% 15%, rgba(244, 114, 182, 0.25) 0px, transparent 45%),
+                radial-gradient(at 80% 85%, rgba(253, 186, 116, 0.22) 0px, transparent 50%),
+                radial-gradient(at 15% 85%, rgba(232, 121, 249, 0.22) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+
+        /* Cartes effet verre dépoli rosé */
+        .pink-glass {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Animation fluide à l'ouverture d'une fiche */
+        .fiche-panel {
+            display: none;
+            animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .fiche-panel.active {
+            display: block;
+        }
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.99);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Masquer la barre de défilement horizontale sur mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-berry-900 antialiased selection:bg-pink-200 selection:text-berry-950 min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- EN-TÊTE ROSE COLORÉ : PHOTO ARRONDIE + NOM + INFOS ACADÉMIQUES         -->
+    <!-- ===================================================================== -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-pink-600 via-rose-500 to-fuchsia-600 text-white shadow-xl shadow-pink-300/40 pb-14 pt-10">
+        <!-- Cercles décoratifs pastel flottants -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-pink-300/30 blur-3xl"></div>
+            <div class="absolute top-10 right-10 w-72 h-72 rounded-full bg-amber-200/25 blur-3xl"></div>
+            <div class="absolute -bottom-24 left-1/3 w-96 h-96 rounded-full bg-fuchsia-300/25 blur-3xl"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
+            
+            <!-- PHOTO DE PROFIL ARRONDIE EN HAUT (image_238bee.png) -->
+            <div class="relative group mb-5">
+                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-amber-200 via-pink-200 to-white shadow-2xl shadow-pink-950/30">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-pink-100 relative flex items-center justify-center ring-2 ring-pink-400/50">
+                        <img id="profileImage" 
+                             src="1.png" 
+                             alt="Photo de profil de JANDOUBIE Douaa" >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badge Établissement -->
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase bg-white/20 backdrop-blur-md text-white border border-white/30 mb-3 shadow-sm">
+                <i class="fa-solid fa-graduation-cap text-amber-200"></i>
+                Institut Supérieur des Études Technologiques de Radès
+            </span>
+
+            <!-- Nom Complet -->
+            <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white drop-shadow-sm mb-2">
+                JANDOUBIE Douaa
+            </h1>
+            <p class="text-base sm:text-xl font-medium text-pink-100 mb-6">
+                Cahier Portfolio Numérique — Module <span class="font-bold text-white bg-white/15 px-3 py-0.5 rounded-full border border-white/25">Study Skills</span>
+            </p>
+
+            <!-- Pastilles d'informations académiques colorées -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3.5 text-xs sm:text-sm">
+                <div class="flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/30 shadow-sm">
+                    <i class="fa-solid fa-users text-amber-200"></i>
+                    <span class="text-pink-100">Classe :</span>
+                    <strong class="text-white">L1-TI3</strong>
+                </div>
+                <div class="flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/30 shadow-sm">
+                    <i class="fa-solid fa-id-card text-amber-200"></i>
+                    <span class="text-pink-100">CIN :</span>
+                    <strong class="text-white">09542826</strong>
+                </div>
+                <div class="flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/30 shadow-sm">
+                    <i class="fa-solid fa-chalkboard-user text-amber-200"></i>
+                    <span class="text-pink-100">Enseignant :</span>
+                    <strong class="text-white">M. Habib Smei</strong>
+                </div>
+                <div class="flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/30 shadow-sm">
+                    <i class="fa-regular fa-calendar-check text-amber-200"></i>
+                    <span class="text-pink-100">Année :</span>
+                    <strong class="text-white">2026 - 2027</strong>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENU PRINCIPAL                                                     -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-20 pb-16 space-y-8">
+        
+        <!-- 1. DESCRIPTION GÉNÉRALE DU PORTFOLIO -->
+        <section class="pink-glass rounded-3xl shadow-lg shadow-pink-200/50 border border-pink-200/80 border-l-8 border-l-pink-500 p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center gap-5">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-rose-500 text-white flex items-center justify-center shrink-0 text-2xl shadow-md shadow-pink-300/50">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <div class="flex-1">
+                    <h2 class="font-display text-xl sm:text-2xl font-bold text-berry-900 mb-2">
+                        Description Générale du Portfolio
+                    </h2>
+                    <p class="text-berry-800/90 leading-relaxed text-sm sm:text-base">
+                        Ce portfolio numérique regroupe l'ensemble des fiches réflexives du module <strong>Study Skills</strong> réalisées dans le cadre du cahier portfolio en première année Licence Technologies de l'Informatique (<strong>L1-TI3</strong>) à l'<strong>ISET Radès</strong> sous l'encadrement de <strong>M. Habib Smei (2026-2027)</strong>. Il illustre mon parcours d'adaptation au système universitaire LMD, l'évolution de mes méthodes d'organisation et de gestion du temps, mes réflexes de recherche documentaire fiable, mon profil d'apprentissage ainsi que l'intégration des feedbacks reçus.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SECTION CENTRALE : PRÉSENTATION POWERPOINT & VIDÉO DE SYNTHÈSE -->
+        <section aria-label="Présentation PowerPoint et Vidéo" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- CARTE A : PRÉSENTATION POWERPOINT -->
+            <div class="pink-glass rounded-3xl shadow-lg shadow-pink-200/50 border border-pink-200/90 overflow-hidden flex flex-col">
+                <div class="p-5 sm:p-6 bg-gradient-to-r from-pink-500 via-rose-500 to-orange-400 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-file-powerpoint"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Présentation PowerPoint</h3>
+                            <p class="text-xs text-pink-100">Support visuel complet (OneDrive)</p>
+                        </div>
+                    </div>
+                    <a href="https://1drv.ms/p/c/e2959ed219b6b7fd/IQC8vMs0GULkT4oWyvj0lnU0AV0xIb34QsipmZLcTUDo2uM?e=UOD00q" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-pink-600 hover:bg-pink-50 font-bold text-xs shadow-sm transition-transform hover:scale-105 shrink-0">
+                        <span>Ouvrir le PowerPoint</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- Aperçu intégré PowerPoint -->
+                <div class="p-4 bg-pink-50/70 flex-grow flex flex-col">
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-pink-100 via-rose-50 to-fuchsia-100 border border-pink-200 shadow-inner">
+                        <iframe 
+                            src="https://1drv.ms/p/c/e2959ed219b6b7fd/IQC8vMs0GULkT4oWyvj0lnU0AV0xIb34QsipmZLcTUDo2uM?e=UOD00q&action=embedview&wdAr=1.7777777777777777" 
+                            class="w-full h-full border-0 relative z-10"
+                            allowfullscreen="true"
+                            title="Présentation PowerPoint Study Skills - Douaa Jandoubie">
+                        </iframe>
+                        <!-- Carte esthétique de secours si OneDrive bloque l'iframe selon les cookies navigateur -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-5 z-0">
+                            <div class="w-14 h-14 rounded-full bg-pink-200/80 text-pink-600 flex items-center justify-center text-2xl mb-3 shadow-sm">
+                                <i class="fa-solid fa-presentation-screen fa-solid fa-display"></i>
+                            </div>
+                            <p class="font-bold text-berry-900 text-sm mb-1">Présentation Study Skills — JANDOUBIE Douaa</p>
+                            <p class="text-xs text-berry-800/75 max-w-xs mb-3">Cliquez ci-dessous pour visualiser les diapositives en plein écran sur Microsoft PowerPoint Online.</p>
+                            <a href="https://1drv.ms/p/c/e2959ed219b6b7fd/IQC8vMs0GULkT4oWyvj0lnU0AV0xIb34QsipmZLcTUDo2uM?e=UOD00q" 
+                               target="_blank" 
+                               rel="noopener noreferrer"
+                               class="px-4 py-2 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white text-xs font-bold shadow-md hover:shadow-lg transition">
+                                Lancer la présentation PowerPoint
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARTE B : VIDÉO DE SYNTHÈSE -->
+            <div class="pink-glass rounded-3xl shadow-lg shadow-pink-200/50 border border-pink-200/90 overflow-hidden flex flex-col">
+                <div class="p-5 sm:p-6 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-rose-500 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-circle-play"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Vidéo de Synthèse</h3>
+                            <p class="text-xs text-pink-100">Présentation vidéo (Google Drive)</p>
+                        </div>
+                    </div>
+                    <a href="https://drive.google.com/file/d/1MMVOro_XfcWtPhRQnwUKvADRpoUKl-5v/view?usp=sharing" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white text-fuchsia-600 hover:bg-pink-50 font-bold text-xs shadow-sm transition-transform hover:scale-105 shrink-0">
+                        <span>Ouvrir la vidéo</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- Lecteur Vidéo Google Drive intégré -->
+                <div class="p-4 bg-pink-50/70 flex-grow flex flex-col">
+                    <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-berry-950 border border-pink-200 shadow-inner">
+                        <iframe 
+                            src="https://drive.google.com/file/d/1MMVOro_XfcWtPhRQnwUKvADRpoUKl-5v/preview" 
+                            class="w-full h-full border-0"
+                            allow="autoplay; fullscreen" 
+                            allowfullscreen
+                            title="Vidéo Study Skills - Douaa Jandoubie">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 3. BOUTONS DE SÉLECTION DES 5 FICHES (UN BOUTON PAR FICHE) -->
+        <section aria-label="Sélecteur de fiches" class="pt-2">
+            <div class="text-center mb-4">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-pink-200/70 text-pink-800 text-xs font-bold uppercase tracking-wider mb-1">
+                    Exploration Interactive
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-berry-900">
+                    Mes 5 Fiches Réflexives
+                </h2>
+                <p class="text-xs sm:text-sm text-berry-800/75 mt-1">
+                    Cliquez sur un bouton pour afficher le contenu détaillé de la fiche correspondante
+                </p>
+            </div>
+
+            <!-- Rangée colorée de 5 boutons -->
+            <div class="pink-glass p-2.5 rounded-3xl shadow-md shadow-pink-200/50 border border-pink-200 grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <button onclick="showFiche(1)" id="btn-fiche-1" data-gradient="from-pink-500 to-rose-500" class="fiche-btn active flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-200 bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-300/60">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Fiche 1</span>
+                </button>
+
+                <button onclick="showFiche(2)" id="btn-fiche-2" data-gradient="from-rose-500 to-orange-400" class="fiche-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-200 text-berry-800 hover:bg-pink-100/80">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Fiche 2</span>
+                </button>
+
+                <button onclick="showFiche(3)" id="btn-fiche-3" data-gradient="from-fuchsia-500 to-pink-500" class="fiche-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-200 text-berry-800 hover:bg-pink-100/80">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>Fiche 3</span>
+                </button>
+
+                <button onclick="showFiche(4)" id="btn-fiche-4" data-gradient="from-purple-500 to-fuchsia-500" class="fiche-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-200 text-berry-800 hover:bg-pink-100/80">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>Fiche 4</span>
+                </button>
+
+                <button onclick="showFiche(5)" id="btn-fiche-5" data-gradient="from-pink-600 to-amber-500" class="col-span-2 sm:col-span-1 fiche-btn flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all duration-200 text-berry-800 hover:bg-pink-100/80">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Fiche 5</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- FICHE 1 : ADAPTATION AU SYSTÈME UNIVERSITAIRE LMD & ENT               -->
+        <!-- ===================================================================== -->
+        <article id="fiche-1" class="fiche-panel active pink-glass rounded-3xl shadow-xl shadow-pink-200/50 border border-pink-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 p-6 sm:p-8 text-white">
+                <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+                    <span class="px-3.5 py-1 rounded-full bg-white/25 text-xs font-extrabold uppercase tracking-wider">Fiche N° 01</span>
+                    <span class="text-xs text-pink-100 font-semibold"><i class="fa-regular fa-calendar mr-1"></i> 27/11/2026</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold">Adaptation au Système Universitaire LMD & ENT</h2>
+                <p class="text-pink-100 text-sm mt-1">Prise en main des espaces numériques de travail et maîtrise des règles de validation LMD.</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                <!-- Section 1 : Captures d'écran datées de l'ENT / Moodle -->
+                <div>
+                    <h3 class="text-lg font-bold text-berry-900 flex items-center gap-2.5 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-pink-100 text-pink-600 text-sm flex items-center justify-center font-extrabold">1</span>
+                        Captures d'écran datées de l'ENT / Moodle (27/11/2026)
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Google Classroom -->
+                        <div class="rounded-2xl border border-pink-200 bg-gradient-to-b from-white to-pink-50/60 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="w-10 h-10 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-chalkboard"></i>
+                                    </span>
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">27/11/2026 • 03:26</span>
+                                </div>
+                                <h4 class="font-bold text-berry-900 mb-1.5">Google Classroom</h4>
+                                <p class="text-xs text-berry-800/85 leading-relaxed mb-3">
+                                    Espace de cours <strong>L1TI3</strong> : <strong>Study Skills - Module 1 (Habib Smei)</strong>, Algorithmique et résolution, Fond IT TI4, Atelier Système, Python et Outils mathématiques.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-pink-100 flex items-center justify-between text-xs text-pink-600 font-bold">
+                                <span><i class="fa-solid fa-circle-check mr-1"></i> Cours inscrits</span>
+                                <span>L1-TI3</span>
+                            </div>
+                        </div>
+
+                        <!-- Didousoft -->
+                        <div class="rounded-2xl border border-rose-200 bg-gradient-to-b from-white to-rose-50/60 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-id-card-clip"></i>
+                                    </span>
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">27/11/2026 • 03:29</span>
+                                </div>
+                                <h4 class="font-bold text-berry-900 mb-1.5">Didousoft — ISET Radès</h4>
+                                <p class="text-xs text-berry-800/85 leading-relaxed mb-3">
+                                    Portail étudiant (<strong>jandoubie douaa • ISET Radès L1-TI3</strong>) : consultation de Mes cours, Mes QCMs, Chat visio, Séries, Emploi du temps, Mes notes et Absences.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-rose-100 flex items-center justify-between text-xs text-rose-600 font-bold">
+                                <span><i class="fa-solid fa-circle-check mr-1"></i> Espace actif</span>
+                                <span>ISET Radès</span>
+                            </div>
+                        </div>
+
+                        <!-- iset-learning.rnu.tn -->
+                        <div class="rounded-2xl border border-fuchsia-200 bg-gradient-to-b from-white to-fuchsia-50/60 p-5 flex flex-col justify-between shadow-sm hover:shadow-md transition">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="w-10 h-10 rounded-xl bg-fuchsia-100 text-fuchsia-600 flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-laptop-code"></i>
+                                    </span>
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-fuchsia-100 text-fuchsia-700">27/11/2026 • 03:54</span>
+                                </div>
+                                <h4 class="font-bold text-berry-900 mb-1.5">Moodle — iset-learning.rnu.tn</h4>
+                                <p class="text-xs text-berry-800/85 leading-relaxed mb-3">
+                                    Tableau de bord du réseau des ISET : accès aux supports officiels (notamment <em>Ressource 2 - Gestion du Temps study skills</em>), calendrier et rapports.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-fuchsia-100 flex items-center justify-between text-xs text-fuchsia-600 font-bold">
+                                <span><i class="fa-solid fa-circle-check mr-1"></i> Ressources LMD</span>
+                                <span>Réseau ISET</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 : La compensation dans le système LMD -->
+                <div class="bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-200 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-berry-900 flex items-center gap-2.5 mb-3">
+                        <span class="w-8 h-8 rounded-xl bg-pink-600 text-white text-sm flex items-center justify-center font-extrabold">2</span>
+                        La compensation dans le système LMD
+                    </h3>
+                    <p class="text-berry-900/90 leading-relaxed text-sm sm:text-base">
+                        La compensation permet de valider un ensemble (souvent une Unité d'Enseignement ou un semestre) lorsque la moyenne pondérée atteint le seuil requis, même si une matière reste en dessous de la moyenne. Une bonne note dans un module peut ainsi compenser une note plus faible dans un autre module du même périmètre, ce qui évite de repasser systématiquement chaque matière isolément et permet de récupérer les crédits associés.
+                    </p>
+                </div>
+
+                <!-- Section 3 : Analyse réflexive -->
+                <div class="bg-white border-l-4 border-pink-500 rounded-r-2xl p-6 shadow-sm border border-pink-100">
+                    <h3 class="text-lg font-bold text-berry-900 flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-heart text-pink-500"></i>
+                        Analyse réflexive : Principale difficulté d'adaptation au système universitaire
+                    </h3>
+                    <p class="text-berry-900/90 leading-relaxed text-sm sm:text-base">
+                        Au début de l'année universitaire, ma principale difficulté a été de m'adapter à la rapidité du rythme et à l'autonomie exigée par rapport au lycée. Les cours, les TD et les TP s'enchaînent vite et il est facile de se laisser dépasser si l'on attend la période des examens pour réviser. Pour résoudre ce problème, j'ai mis en place une organisation en découpant mes révisions en petits objectifs précis. J'ai aussi pris l'habitude de relire mes cours chaque semaine, de croiser différents supports d'apprentissage et de travailler par séances concentrées. Grâce à cette méthode, j'ai gagné en régularité et en confiance dans la gestion de mes études.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- FICHE 2 : ORGANISATION & GESTION DU TEMPS                             -->
+        <!-- ===================================================================== -->
+        <article id="fiche-2" class="fiche-panel pink-glass rounded-3xl shadow-xl shadow-pink-200/50 border border-pink-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-rose-500 via-pink-500 to-orange-400 p-6 sm:p-8 text-white">
+                <span class="px-3.5 py-1 rounded-full bg-white/25 text-xs font-extrabold uppercase tracking-wider inline-block mb-2">Fiche N° 02</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold">Organisation & Gestion du Temps</h2>
+                <p class="text-pink-100 text-sm mt-1">Structuration des priorités avec la matrice d'Eisenhower et élimination des distractions.</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                <!-- Section 1 : Comparaison visuelle Avant / Après -->
+                <div>
+                    <h3 class="text-lg font-bold text-berry-900 flex items-center gap-2.5 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-600 text-sm flex items-center justify-center font-extrabold">1</span>
+                        Comparaison visuelle « Avant / Après » de mon organisation
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- AVANT -->
+                        <div class="rounded-2xl border border-rose-200 bg-rose-50/70 p-6 shadow-sm">
+                            <div class="flex items-center gap-2.5 text-rose-700 font-bold text-base mb-3">
+                                <span class="w-9 h-9 rounded-full bg-rose-200/80 flex items-center justify-center">
+                                    <i class="fa-solid fa-hourglass-half"></i>
+                                </span>
+                                <span>AVANT : Gestion au jour le jour</span>
+                            </div>
+                            <p class="text-berry-900/90 leading-relaxed text-sm sm:text-base">
+                                Au début, je suivais simplement mon emploi du temps au jour le jour et je faisais surtout ce qui pressait au dernier moment ce qui créait du stress avant les examens.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="text-xs px-3 py-1 rounded-full bg-rose-200/70 text-rose-900 font-semibold">Dernier moment</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-rose-200/70 text-rose-900 font-semibold">Stress avant examens</span>
+                            </div>
+                        </div>
+
+                        <!-- APRÈS -->
+                        <div class="rounded-2xl border border-pink-300 bg-gradient-to-br from-pink-50 to-fuchsia-50/70 p-6 shadow-sm">
+                            <div class="flex items-center gap-2.5 text-pink-700 font-bold text-base mb-3">
+                                <span class="w-9 h-9 rounded-full bg-pink-200 flex items-center justify-center">
+                                    <i class="fa-solid fa-calendar-check"></i>
+                                </span>
+                                <span>APRÈS : Planning structuré</span>
+                            </div>
+                            <p class="text-berry-900/90 leading-relaxed text-sm sm:text-base">
+                                Maintenant, je trie mes tâches avec la <strong>matrice d'Eisenhower</strong> et je les place dans un <strong>planning numérique chaque semaine</strong> ce qui m'aide à avancer régulièrement et sans me laisser déborder.
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2">
+                                <span class="text-xs px-3 py-1 rounded-full bg-pink-200 text-pink-900 font-semibold">Matrice d'Eisenhower</span>
+                                <span class="text-xs px-3 py-1 rounded-full bg-pink-200 text-pink-900 font-semibold">Planning numérique hebdomadaire</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2 : Analyse réflexive Voleur de temps -->
+                <div class="bg-white border-l-4 border-rose-500 rounded-r-2xl p-6 shadow-sm border border-pink-100">
+                    <h3 class="text-lg font-bold text-berry-900 flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-stopwatch text-rose-500"></i>
+                        Analyse réflexive : Quel « voleur de temps » avez-vous identifié chez vous et quelle méthode précise avez-vous appliquée pour y remédier ?
+                    </h3>
+                    <p class="text-berry-900/90 leading-relaxed text-sm sm:text-base">
+                        Mon principal « voleur de temps » c'est clairement <strong>mon téléphone et les notifications</strong> qui me coupent dans mon élan quand je révise ou que j'essaie d'avancer sur un exercice. À chaque fois que je jette un œil rapide je perds le fil et il me faut du temps pour me reconcentrer vraiment. Pour régler ça, j'ai commencé à utiliser la <strong>méthode Pomodoro</strong>. Je fais des blocs de travail bien ciblés avec des pauses courtes prévues et je mets mon téléphone à l'écart ou en silencieux pendant la session. Ça m'aide beaucoup à rester concentrée plus longtemps et à avancer sans m'éparpiller.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- FICHE 3 : RECHERCHE & VÉRIFICATION DE L'INFORMATION                   -->
+        <!-- ===================================================================== -->
+        <article id="fiche-3" class="fiche-panel pink-glass rounded-3xl shadow-xl shadow-pink-200/50 border border-pink-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-fuchsia-500 via-pink-500 to-rose-500 p-6 sm:p-8 text-white">
+                <span class="px-3.5 py-1 rounded-full bg-white/25 text-xs font-extrabold uppercase tracking-wider inline-block mb-2">Fiche N° 03</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold">Recherche & Vérification de l'Information</h2>
+                <p class="text-pink-100 text-sm mt-1">Évolution de mes réflexes de recherche documentaire et esprit critique face à l'IA.</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                <!-- 3 Piliers de l'évolution -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="p-5 rounded-2xl bg-pink-50/80 border border-pink-200">
+                        <div class="w-10 h-10 rounded-xl bg-pink-200/80 text-pink-700 flex items-center justify-center mb-3 text-lg">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h4 class="font-bold text-berry-900 text-sm mb-1">1. Requêtes Précises</h4>
+                        <p class="text-xs text-berry-800/80">Abandon des recherches hâtives au profit de mots-clés précis et ciblés.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-fuchsia-50/80 border border-fuchsia-200">
+                        <div class="w-10 h-10 rounded-xl bg-fuchsia-200/80 text-fuchsia-700 flex items-center justify-center mb-3 text-lg">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <h4 class="font-bold text-berry-900 text-sm mb-1">2. Sources Officielles</h4>
+                        <p class="text-xs text-berry-800/80">Consultation et recoupement de plusieurs sources fiables avant de valider une information.</p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-rose-50/80 border border-rose-200">
+                        <div class="w-10 h-10 rounded-xl bg-rose-200/80 text-rose-700 flex items-center justify-center mb-3 text-lg">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h4 class="font-bold text-berry-900 text-sm mb-1">3. Vérification de l'IA</h4>
+                        <p class="text-xs text-berry-800/80">Vérification personnelle systématique des points importants fournis par l'IA.</p>
+                    </div>
+                </div>
+
+                <!-- Texte complet de la Fiche 3 -->
+                <div class="bg-white border-l-4 border-fuchsia-500 rounded-r-2xl p-6 shadow-sm border border-pink-100">
+                    <h3 class="text-lg font-bold text-berry-900 mb-3">
+                        Comment vos réflexes de recherche et de vérification de l'information sur Internet ont-ils évolué depuis le début du semestre ?
+                    </h3>
+                    <p class="text-berry-900/90 leading-relaxed text-sm sm:text-base">
+                        Au début du semestre, je cherchais surtout vite sur Google ou je demandais une réponse directe sans trop croiser les sources ni vérifier la fiabilité de ce que je trouvais. Avec mes travaux et recherches, j'ai pris l'habitude de formuler des requêtes plus précises, de consulter plusieurs sources fiables ou officielles et de recouper les informations avant de les retenir. Quand j'utilise l'IA pour m'aider à comprendre, je vérifie toujours les points importants par moi-même au lieu de tout prendre pour argent comptant.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- FICHE 4 : PROFIL D'APPRENTISSAGE & AUTORÉGULATION                     -->
+        <!-- ===================================================================== -->
+        <article id="fiche-4" class="fiche-panel pink-glass rounded-3xl shadow-xl shadow-pink-200/50 border border-pink-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-purple-500 via-fuchsia-500 to-pink-500 p-6 sm:p-8 text-white">
+                <span class="px-3.5 py-1 rounded-full bg-white/25 text-xs font-extrabold uppercase tracking-wider inline-block mb-2">Fiche N° 04</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold">Profil d'Apprentissage & Autorégulation</h2>
+                <p class="text-pink-100 text-sm mt-1">Résultats du questionnaire, plan d'action sur 2 semaines et stratégie pour le Semestre 2.</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+                <!-- Résultats du questionnaire -->
+                <div class="rounded-2xl bg-gradient-to-br from-pink-100/80 via-fuchsia-50 to-white border border-pink-200 p-6 shadow-sm">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-700 block mb-1">Questionnaire « Quel pilote d'apprentissage êtes-vous ? »</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-berry-900 flex items-center gap-2.5">
+                                <i class="fa-solid fa-crown text-pink-500"></i>
+                                Profil : LE PILOTE
+                            </h3>
+                        </div>
+                        <div class="bg-white px-5 py-3 rounded-2xl border border-pink-200 shadow-sm text-center">
+                            <span class="text-xs text-berry-800/70 block font-semibold">Score obtenu</span>
+                            <span class="text-2xl font-extrabold text-pink-600">36 <span class="text-base font-semibold text-pink-300">/ 40</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Barre de progression rose 90% -->
+                    <div class="w-full bg-pink-200/60 rounded-full h-3.5 mb-4 overflow-hidden p-0.5">
+                        <div class="bg-gradient-to-r from-pink-500 via-fuchsia-500 to-rose-500 h-2.5 rounded-full" style="width: 90%"></div>
+                    </div>
+
+                    <p class="text-berry-900/90 text-sm sm:text-base leading-relaxed">
+                        <strong>En bref :</strong> Je sais bien comprendre les textes complexes, croiser mes sources et utiliser l'IA pour apprendre mais je dois encore mieux résister aux distractions du téléphone et planifier plus régulièrement.
+                    </p>
+                </div>
+
+                <!-- Plan d'action (2 semaines) -->
+                <div>
+                    <h3 class="text-lg font-bold text-berry-900 flex items-center gap-2.5 mb-4">
+                        <span class="w-8 h-8 rounded-xl bg-fuchsia-100 text-fuchsia-600 text-sm flex items-center justify-center font-extrabold">2</span>
+                        Plan d'action (2 semaines)
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-5 rounded-2xl border border-pink-200 bg-pink-50/60">
+                            <div class="flex items-center gap-2 text-pink-700 font-bold text-sm mb-2">
+                                <i class="fa-solid fa-bullseye"></i>
+                                <span>Objectifs</span>
+                            </div>
+                            <p class="text-sm text-berry-900/90 leading-relaxed">
+                                Moins regarder mon téléphone pendant que j'étudie et organiser mes révisions chaque semaine sans attendre la fin.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border border-fuchsia-200 bg-fuchsia-50/60">
+                            <div class="flex items-center gap-2 text-fuchsia-700 font-bold text-sm mb-2">
+                                <i class="fa-solid fa-toolbox"></i>
+                                <span>Outils</span>
+                            </div>
+                            <p class="text-sm text-berry-900/90 leading-relaxed">
+                                Mode Pomodoro, téléphone à l'écart, méthode Feynman et IA comme tuteur.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl border border-rose-200 bg-rose-50/60">
+                            <div class="flex items-center gap-2 text-rose-700 font-bold text-sm mb-2">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <span>Bilan</span>
+                            </div>
+                            <p class="text-sm text-berry-900/90 leading-relaxed">
+                                Plus de régularité au quotidien à garder sur la durée malgré les journées chargées et les distractions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analyse réflexive Semestre 2 -->
+                <div class="bg-white border-l-4 border-purple-500 rounded-r-2xl p-6 shadow-sm border border-pink-100">
+                    <h3 class="text-lg font-bold text-berry-900 mb-3">
+                        Analyse réflexive : Quelles sont vos deux forces principales pour apprendre et quelle stratégie d'autorégulation allez-vous maintenir au Semestre 2 ?
+                    </h3>
+                    <p class="text-berry-900/90 leading-relaxed text-sm sm:text-base">
+                        Mes deux principales forces pour apprendre sont ma capacité à découper les notions complexes en étapes claires pour bien les comprendre et mon réflexe de croiser plusieurs sources tout en reformulant par moi-même pour ancrer ce que j'étudie. Pour le Semestre 2, je compte maintenir ma stratégie d'autorégulation basée sur des sessions de travail concentré avec pauses, l'éloignement de mon téléphone pendant les révisions et un bilan régulier de mes erreurs et de mes objectifs hebdomadaires. Cela m'aidera à garder un rythme constant et à ajuster ma méthode dès que j'en ressens le besoin.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- ===================================================================== -->
+        <!-- FICHE 5 : TABLEAU DE SUIVI DES FEEDBACKS & ACTIONS CORRECTIVES        -->
+        <!-- ===================================================================== -->
+        <article id="fiche-5" class="fiche-panel pink-glass rounded-3xl shadow-xl shadow-pink-200/50 border border-pink-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 p-6 sm:p-8 text-white">
+                <span class="px-3.5 py-1 rounded-full bg-white/25 text-xs font-extrabold uppercase tracking-wider inline-block mb-2">Fiche N° 05</span>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold">Exploitation des Feedbacks & Actions Correctives</h2>
+                <p class="text-pink-100 text-sm mt-1">Suivi des retours reçus en TD, en atelier croisé et en auto-évaluation.</p>
+            </div>
+
+            <div class="p-6 sm:p-8">
+                <div class="overflow-x-auto rounded-2xl border border-pink-200 shadow-sm">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-pink-500 to-rose-500 text-white text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 font-bold w-1/4">Origine et date du feedback</th>
+                                <th class="py-4 px-5 font-bold w-3/8">Ce qui m'a été signalé (erreur, lacune ou point fort)</th>
+                                <th class="py-4 px-5 font-bold w-3/8">Action corrective mise en place (dans la SAÉ2 ou mes révisions)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-pink-100 text-sm text-berry-900 bg-white">
+                            <!-- Exemple SAÉ1 -->
+                            <tr class="hover:bg-pink-50/70 transition-colors">
+                                <td class="py-4 px-5 align-top font-bold">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-extrabold mb-1">Exemple</span>
+                                    <div>Ex. : Correction SAÉ1 (Nov. 2026)</div>
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    Confusion sur la règle de compensation entre UE et ECUE.
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    <span class="text-pink-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i></span>
+                                    Réalisation d'une fiche mémo visuelle sur le calcul des crédits LMD.
+                                </td>
+                            </tr>
+
+                            <!-- 1. Enseignant TD -->
+                            <tr class="hover:bg-pink-50/70 transition-colors">
+                                <td class="py-4 px-5 align-top font-bold">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold mb-1">Enseignant TD</span>
+                                    <div>1. Remarque d'un enseignant en TD (6 Oct. 2026)</div>
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    Reformulation parfois trop proche du texte d'origine dans la synthèse et manque de précision sur la distinction entre sources primaires et secondaires.
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    <span class="text-pink-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i></span>
+                                    Relecture systématique des passages paraphrasés, ajout de citations au format APA et tri explicite des sources selon leur niveau de fiabilité.
+                                </td>
+                            </tr>
+
+                            <!-- 2. Binôme -->
+                            <tr class="hover:bg-pink-50/70 transition-colors">
+                                <td class="py-4 px-5 align-top font-bold">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-fuchsia-100 text-fuchsia-700 text-xs font-extrabold mb-1">Binôme</span>
+                                    <div>2. Retour d'un binôme lors de l'atelier croisé (NOVEMBRE 2026)</div>
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    Tendance à accumuler trop d'onglets et de notes éparses sans vérifier si l'information répond directement à la problématique posée.
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    <span class="text-pink-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i></span>
+                                    Mise en place d'un tableau de suivi des besoins d'information avant de rédiger ou présenter.
+                                </td>
+                            </tr>
+
+                            <!-- 3. Auto-constat -->
+                            <tr class="hover:bg-pink-50/70 transition-colors">
+                                <td class="py-4 px-5 align-top font-bold">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-1">Auto-constat</span>
+                                    <div>3. Auto-constat lors de la préparation de la synthèse (NOVEMBRE 2026)</div>
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    Bonne capacité à croiser plusieurs sources fiables mais besoin de mieux vérifier et justifier certains choix méthodologiques.
+                                </td>
+                                <td class="py-4 px-5 align-top leading-relaxed">
+                                    <span class="text-pink-600 font-bold"><i class="fa-solid fa-circle-check mr-1"></i></span>
+                                    Vérification systématique des informations sur plusieurs supports officiels et ajout d'une auto-relecture avant le rendu.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </article>
+
+        <!-- NAVIGATION PRÉCÉDENT / SUIVANT ENTRE LES FICHES -->
+        <div class="flex items-center justify-between gap-4 pt-2">
+            <button id="prevFicheBtn" onclick="changeFiche(-1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white border border-pink-200 text-berry-900 hover:bg-pink-100 font-bold text-sm shadow-sm transition disabled:opacity-40 disabled:pointer-events-none">
+                <i class="fa-solid fa-arrow-left text-pink-500"></i>
+                <span>Fiche précédente</span>
+            </button>
+
+            <span id="ficheCounter" class="px-4 py-1.5 rounded-full bg-pink-200/70 text-berry-900 text-xs font-extrabold uppercase tracking-wider">
+                Fiche 1 / 5
+            </span>
+
+            <button id="nextFicheBtn" onclick="changeFiche(1)" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold text-sm shadow-md shadow-pink-300/60 transition disabled:opacity-40 disabled:pointer-events-none">
+                <span>Fiche suivante</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- PIED DE PAGE ROSE PASTEL -->
+    <footer class="bg-white/80 backdrop-blur-md border-t border-pink-200 py-6 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-berry-800/80">
+            <p class="font-semibold">
+                <i class="fa-solid fa-heart text-pink-500 mr-1"></i>
+                © 2026-2027 — <strong class="text-berry-950">JANDOUBIE Douaa</strong> • Classe L1-TI3 (CIN : 09542826) • ISET Radès
+            </p>
+            <p>
+                Cahier Portfolio Study Skills • Encadré par <strong class="text-berry-950">M. Habib Smei</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- LOGIQUE JAVASCRIPT -->
+    <script>
+        let currentFiche = 1;
+        const totalFiches = 5;
+
+        /**
+         * Affiche uniquement la fiche demandée (1 à 5)
+         * et applique le dégradé rose/coloré actif sur le bouton correspondant.
+         */
+        function showFiche(num) {
+            currentFiche = num;
+
+            // Masquer toutes les fiches
+            document.querySelectorAll('.fiche-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+
+            // Afficher uniquement la fiche sélectionnée
+            const targetPanel = document.getElementById('fiche-' + num);
+            if (targetPanel) {
+                targetPanel.classList.add('active');
+            }
+
+            // Mettre à jour le style des 5 boutons
+            document.querySelectorAll('.fiche-btn').forEach(btn => {
+                const grad = btn.getAttribute('data-gradient').split(' ');
+                btn.classList.remove('active', 'bg-gradient-to-r', ...grad, 'text-white', 'shadow-md', 'shadow-pink-300/60');
+                btn.classList.add('text-berry-800', 'hover:bg-pink-100/80');
+            });
+
+            const activeBtn = document.getElementById('btn-fiche-' + num);
+            if (activeBtn) {
+                const grad = activeBtn.getAttribute('data-gradient').split(' ');
+                activeBtn.classList.remove('text-berry-800', 'hover:bg-pink-100/80');
+                activeBtn.classList.add('active', 'bg-gradient-to-r', ...grad, 'text-white', 'shadow-md', 'shadow-pink-300/60');
+            }
+
+            // Mettre à jour les boutons Précédent / Suivant
+            document.getElementById('prevFicheBtn').disabled = (currentFiche === 1);
+            document.getElementById('nextFicheBtn').disabled = (currentFiche === totalFiches);
+            document.getElementById('ficheCounter').textContent = `Fiche ${currentFiche} / ${totalFiches}`;
+        }
+
+        /**
+         * Permet de passer à la fiche précédente ou suivante
+         */
+        function changeFiche(step) {
+            const next = currentFiche + step;
+            if (next >= 1 && next <= totalFiches) {
+                showFiche(next);
+                const target = document.getElementById('fiche-' + next);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            }
+        }
+
+        /**
+         * Gestion de l'importation facultative d'une nouvelle photo de profil
+         */
+        document.getElementById('photoUpload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileImage').src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Initialisation sur la Fiche 1 au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            showFiche(1);
+        });
+    </script>
+</body>
+</html>
